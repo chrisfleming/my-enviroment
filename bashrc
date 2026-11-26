@@ -343,38 +343,8 @@ unset _h
 # SSH agent
 ########################
 
-SSH_ENV="$HOME/.ssh/environment"
-
-# Is SSH_AUTH_SOCK an agent that answers? (ssh-add -l: 0 = has keys, 1 = none,
-# 2 = can't connect.) Covers a forwarded agent, systemd's ssh-agent.socket and
-# keychain's agent, so we only start one when we need to.
-_ssh_agent_usable() {
-  [[ -S ${SSH_AUTH_SOCK:-} ]] || return 1
-  local rc
-  if type -P timeout >/dev/null; then
-    timeout 3 ssh-add -l >/dev/null 2>&1
-  else
-    ssh-add -l >/dev/null 2>&1
-  fi
-  rc=$?
-  ((rc == 0 || rc == 1))
-}
-
-if type -P ssh-add >/dev/null && ! _ssh_agent_usable; then
-  if type -P keychain >/dev/null; then
-    _ssh_keys=()
-    for _k in id_rsa id_ed25519 id_sftp; do
-      [[ -f $HOME/.ssh/$_k ]] && _ssh_keys+=("$_k")
-    done
-    eval "$(keychain --quiet --eval --inherit any "${_ssh_keys[@]}" 2>/dev/null)"
-    unset _ssh_keys _k
-  elif [[ -f $SSH_ENV ]] && . "$SSH_ENV" >/dev/null && kill -0 "$SSH_AGENT_PID" 2>/dev/null; then
-    : # re-using the agent saved from an earlier shell
-  else
-    start_agent
-  fi
-fi
-unset -f _ssh_agent_usable
+# The agent fallback (use gcr-ssh-agent if it answers, else start one) lives in
+# bin/common.sh so bash and zsh share it.
 
 ########################
 # Keep this repo up to date

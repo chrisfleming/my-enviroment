@@ -17,6 +17,7 @@
       ],
       "centerEnd": [
         {
+          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Edinburgh",
@@ -31,14 +32,17 @@
               "zone": "Asia/Tel_Aviv"
             },
             {
+              "name": "Berlin",
+              "zone": "Europe/Berlin",
               "lat": 52.52437,
               "lon": 13.41053,
-              "name": "Berlin",
-              "region": "State of Berlin, DE",
-              "zone": "Europe/Berlin"
+              "region": "State of Berlin, DE"
+            },
+            {
+              "name": "Beijing",
+              "zone": "Asia/Shanghai"
             }
           ],
-          "id": "omarchy.elsewhen",
           "units": "C"
         },
         {

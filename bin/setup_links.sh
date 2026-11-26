@@ -214,10 +214,10 @@ if $omarchy; then
   makelink $MYENV_HOME/config/xdg-terminals.list ~/.config/xdg-terminals.list
   # Compose key shortcuts (includes Omarchy's emoji sequences)
   makelink $MYENV_HOME/dot_XCompose ~/.XCompose
-  # ssh-agent as a systemd user socket, with SSH_AUTH_SOCK set for the session
+  # gcr-ssh-agent as a systemd user socket (GUI passphrase prompts), with SSH_AUTH_SOCK set for the session
   makelink $MYENV_HOME/config/environment.d/90-ssh-agent.conf ~/.config/environment.d/90-ssh-agent.conf
-  if systemctl --user cat ssh-agent.socket &>/dev/null; then
-    systemctl --user enable --now ssh-agent.socket
+  if systemctl --user cat gcr-ssh-agent.socket &>/dev/null; then
+    systemctl --user enable --now gcr-ssh-agent.socket
   fi
   makelink $MYENV_HOME/config/omarchy/shell.json ~/.config/omarchy/shell.json
   makelink $MYENV_HOME/config/omarchy/themes/illuminate-dark/colors.toml ~/.config/omarchy/themes/illuminate-dark/colors.toml

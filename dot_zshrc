@@ -134,13 +134,8 @@ fpath=($fpath $ZSH_CUSTOM/functions/)
 
 plugins=(history zoxide vi-mode wd fzf asdf)
 
-if find_alternatives keychain > /dev/null; then
-  zstyle :omz:plugins:keychain identities `ls ~/.ssh/id* | grep -v -E '\.[a-z]{3}$'`
-  plugins+=keychain
-elif find_alternatives ssh-agent > /dev/null; then 
-  zstyle :omz:plugins:ssh-agent identities `ls ~/.ssh/id* | grep -v -E '\.[a-z]{3}$'`
-  plugins+=ssh-agent
-fi
+# No keychain or ssh-agent plugin: both start their own agent and override
+# SSH_AUTH_SOCK. The gcr-ssh-agent from the systemd user session is used instead.
 
 if find_alternatives git > /dev/null; then plugins+=git; fi
 if find_alternatives brew > /dev/null; then plugins+=brew; fi
