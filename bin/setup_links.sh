@@ -207,7 +207,7 @@ done
 # Saved layouts live in config/hypr/monitors/; apply one with
 # "monitor-setup restore".
 if $omarchy; then
-  mkdir -p ~/.config/omarchy ~/.config/hypr ~/.config/kitty ~/.config/environment.d
+  mkdir -p ~/.config/omarchy/themes/illuminate-dark ~/.config/hypr ~/.config/kitty ~/.config/environment.d
   # Text size: Omarchy rewrites this file when the size is changed
   seedfile $MYENV_HOME/config/omarchy/shell.toml ~/.config/omarchy/shell.toml
   makelink $MYENV_HOME/config/kitty/kitty.conf ~/.config/kitty/kitty.conf
